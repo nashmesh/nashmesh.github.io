@@ -4,7 +4,7 @@
 
 Help us build community-funded **XiaoTower nodes** — solar-powered, weatherproof infrastructure nodes that expand NashMesh coverage across Middle Tennessee.
 
-Know a rooftop or tower that could host one? See [Host a Node](host-a-node.md).
+Know a rooftop or tower that could host one? See [Host a Node](getting-started/host-a-node.md).
 
 ## Build Components
 

@@ -34,4 +34,4 @@ Live health and performance data for NashMesh's core infrastructure repeaters, p
 
 <p class="infra-footnote">Refreshed automatically every 2 minutes.</p>
 
-Have a high spot that could host a node? See [Host a Node](host-a-node.md) for our Node Host FAQ and how to propose a mounting location.
+Have a high spot that could host a node? See [Host a Node](getting-started/host-a-node.md) for our Node Host FAQ and how to propose a mounting location.

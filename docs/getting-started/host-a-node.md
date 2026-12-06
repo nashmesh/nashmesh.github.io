@@ -1,7 +1,6 @@
 ---
 title: Host a Node
 description: Have a rooftop, tower, or tall spot that could host a NashMesh node? Use our Node Host FAQ to propose a mounting location to a property owner.
-template: base_no_sidebar.html
 ---
 # Host a Node
 
@@ -9,14 +8,14 @@ NashMesh grows when people offer high places for nodes: rooftops, towers, silos,
 
 Many good locations belong to someone else, like a business, a church, a landlord, or an HOA. The **NashMesh Node Host FAQ** is a two-page brochure that answers the questions property owners usually ask. You can print it, email it, or bring it with you when you ask about a mounting location.
 
-<a href="../static/docs/nashmesh_node_host_faq.pdf" class="fc-download-btn" download>Download the Node Host FAQ (PDF)</a>
-<a href="../static/docs/nashmesh_node_host_faq.pdf" class="fc-link-btn" target="_blank">Open in a new tab</a>
+<a href="../../static/docs/nashmesh_node_host_faq.pdf" class="fc-download-btn" download>Download the Node Host FAQ (PDF)</a>
+<a href="../../static/docs/nashmesh_node_host_faq.pdf" class="fc-link-btn" target="_blank">Open in a new tab</a>
 
 ## Proposing a Mounting Location
 
 1. **Find a spot.** Height matters most. Range is usually 2–10 miles and goes much further from high locations.
 2. **Talk to the owner.** Share the FAQ below and get written permission if you rent or the property is shared.
-3. **Bring it to the community.** Post the proposal in our [Discord](discord.md) with:
+3. **Bring it to the community.** Post the proposal in our [Discord](../discord.md) with:
     - The general area. Share an exact address privately if the owner prefers.
     - Roughly how high the mount is, and what's around it
     - How it could be mounted: magnets, U-bolts on a mast or pole, or zip ties
@@ -24,12 +23,12 @@ Many good locations belong to someone else, like a business, a church, a landlor
     - Any access limits or conditions the owner has
 4. **Plan the install together.** We'll work out the hardware, the install, and the terms with you and the owner.
 
-Community-funded tower nodes from our [fundraiser](fundraising.md) need hosts too.
+Community-funded tower nodes from our [fundraiser](../fundraising.md) need hosts too.
 
 ## Node Host FAQ
 
-![Node Host FAQ, page 1](static/images/host-a-node/brochure-1.jpg){ .post-article-img }
-![Node Host FAQ, page 2](static/images/host-a-node/brochure-2.jpg){ .post-article-img }
+![Node Host FAQ, page 1](../static/images/host-a-node/brochure-1.jpg){ .post-article-img }
+![Node Host FAQ, page 2](../static/images/host-a-node/brochure-2.jpg){ .post-article-img }
 
 ??? info "Read the FAQ as text"
 
