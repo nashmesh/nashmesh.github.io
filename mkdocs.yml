@@ -13,6 +13,7 @@ nav:
     - Setting up MQTT: mqtt.md
   - Network Map: map.md
   - Infrastructure: infrastructure.md
+  - Host a Node: host-a-node.md
   - Posts: posts.md
   - Fundraising: fundraising.md
   - Discord: discord.md
