@@ -11,6 +11,7 @@ nav:
     - MeshCore Setup: getting-started/meshcore.md
     - Meshtastic Setup: getting-started/meshtastic.md
     - Setting up MQTT: mqtt.md
+    - Host a Node: getting-started/host-a-node.md
   - Network Map: map.md
   - Infrastructure: infrastructure.md
   - Posts: posts.md
