@@ -1,5 +1,6 @@
 ---
 title: Host a Node
+template: base_no_sidebar.html
 description: Download the NashMesh Node Host FAQ to share with property owners when proposing a node mounting location.
 ---
 # Host a Node
