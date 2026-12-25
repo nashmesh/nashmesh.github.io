@@ -107,6 +107,78 @@ body[data-theme="retro"] .holiday-hat {
   display: none;
 }
 
+/* ── Christmas Day greeting in the navbar ────────────────────────────── */
+
+.holiday-nav-greeting {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  color: #ff6b78;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.holiday-nav-greeting::before,
+.holiday-nav-greeting::after {
+  content: "\2726";
+  color: var(--nashmesh-logo-green);
+  font-size: .8em;
+}
+
+body[data-theme="light"] .holiday-nav-greeting {
+  color: #c42a3a;
+}
+
+body[data-theme="retro"] .holiday-nav-greeting {
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Two-row desktop nav: a line above the links. */
+@media (min-width: 960px) {
+  .holiday-nav-greeting--menu {
+    display: flex;
+    font-size: .9rem;
+    line-height: 1.2;
+    margin-bottom: .1rem;
+  }
+}
+
+/* Hamburger nav: centered in the empty space between logo and toggle. */
+@media (max-width: 959.98px) {
+  .holiday-nav-greeting--bar {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    font-size: clamp(.85rem, 3.6vw, 1.05rem);
+  }
+}
+
+/* Retro switches to the hamburger layout below 1366px. */
+@media (min-width: 960px) and (max-width: 1365.98px) {
+  body[data-theme="retro"] .holiday-nav-greeting--menu {
+    display: none;
+  }
+  body[data-theme="retro"] .holiday-nav-greeting--bar {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+}
+
+/* Very narrow phones: drop the ornaments so the text still fits. */
+@media (max-width: 340px) {
+  .holiday-nav-greeting::before,
+  .holiday-nav-greeting::after {
+    display: none;
+  }
+}
+
 /* ── Footer greeting ─────────────────────────────────────────────────── */
 
 .holiday-greeting {
@@ -173,5 +245,6 @@ body[data-theme="light"] .holiday-snow span {
   .holiday-snow,
   .holiday-lights,
   .holiday-hat,
+  .holiday-nav-greeting,
   .holiday-greeting { display: none !important; }
 }

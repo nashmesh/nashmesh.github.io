@@ -4,7 +4,10 @@
  * pointer-events are off, nothing shifts layout, and motion is skipped for
  * visitors who prefer reduced motion.
  *
+ * On Christmas Day itself the navbar also says "Merry Christmas!".
+ *
  * Preview outside the season with ?xmas=1, or turn it off with ?xmas=0.
+ * Preview the Christmas Day greeting with ?xmasday=1.
  */
 (function () {
     // extra_javascript is included twice by the templates; only run once.
@@ -19,6 +22,11 @@
     var override = /[?&]xmas=(0|1)\b/.exec(window.location.search);
     var active = override ? override[1] === "1" : inSeason(new Date());
     if (!active) return;
+
+    var dayOverride = /[?&]xmasday=(0|1)\b/.exec(window.location.search);
+    var today = new Date();
+    var isChristmasDay = dayOverride ? dayOverride[1] === "1"
+        : (today.getMonth() === 11 && today.getDate() === 25);
 
     // Set immediately (script runs in <head>) so CSS applies without a flash.
     document.documentElement.classList.add("holiday-xmas");
@@ -42,6 +50,25 @@
         hat.className = "holiday-hat";
         hat.setAttribute("aria-hidden", "true");
         brand.appendChild(hat);
+    }
+
+    // Two copies: one in the bar for the hamburger layout, one above the
+    // links for the two-row desktop layout. CSS shows whichever fits.
+    function addNavGreeting() {
+        if (!isChristmasDay || document.querySelector(".holiday-nav-greeting")) return;
+        var inner = document.querySelector(".nashmesh-navbar-inner");
+        var list = document.querySelector(".nashmesh-nav-list");
+        function make(variant) {
+            var el = document.createElement("div");
+            el.className = "holiday-nav-greeting holiday-nav-greeting--" + variant;
+            var text = document.createElement("span");
+            text.className = "holiday-nav-greeting-text";
+            text.textContent = "Merry Christmas!";
+            el.appendChild(text);
+            return el;
+        }
+        if (inner) inner.appendChild(make("bar"));
+        if (list) list.insertBefore(make("menu"), list.firstChild);
     }
 
     function addGreeting() {
@@ -84,6 +111,7 @@
     function init() {
         addLights();
         addHat();
+        addNavGreeting();
         addGreeting();
         addSnow();
     }
