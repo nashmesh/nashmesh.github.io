@@ -69,45 +69,41 @@
   }
 }
 
-/* ── Star on top of the skyline in the logo ──────────────────────────── */
+/* ── Santa hat on the Batman building in the logo ────────────────────── */
 
 .holiday-xmas .nashmesh-brand {
   position: relative;
 }
 
 /* Logo is 80px wide with 8px top / 4px left margins (64px / 6px / 4px on
-   narrow screens); the star sits between the two spires. */
-.holiday-star {
+   narrow screens). The hat is centered on the twin spires (49.7% across)
+   with its brim resting where the spires meet the tower (~17% down). */
+.holiday-hat {
   --logo-w: 80px;
   --logo-top: 8px;
-  --star: 12px;
+  --hat-w: 26px;
   position: absolute;
-  left: calc(4px + var(--logo-w) * .497 - var(--star) / 2);
-  top: calc(var(--logo-top) + var(--logo-w) * .075 - var(--star) / 2);
-  width: var(--star);
-  height: var(--star);
+  left: calc(4px + var(--logo-w) * .497 - var(--hat-w) / 2);
+  top: calc(var(--logo-top) + var(--logo-w) * .17 - var(--hat-w) * .85);
+  width: var(--hat-w);
+  aspect-ratio: 40 / 34;
   pointer-events: none;
-  background: #ffd34d;
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  filter: drop-shadow(0 0 3px rgba(255, 211, 77, .9));
-  animation: holiday-star-glow 2.8s ease-in-out infinite;
-}
-
-@keyframes holiday-star-glow {
-  0%, 100% { transform: scale(1);    opacity: 1; }
-  50%      { transform: scale(.82);  opacity: .75; }
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2234%22%20viewBox%3D%220%200%2040%2034%22%3E%3Cpath%20d%3D%22M6%2026C7%2015%2014%205.5%2025%204c5-.7%209%20.8%2010.5%204.5-4.5-1-8.5.6-10%204.5%203.5%203.5%207%208%208.5%2013z%22%20fill%3D%22%23d62839%22%2F%3E%3Cpath%20d%3D%22M25%2013c3.5%203.5%207%208%208.5%2013H27c-.5-4.5-1.5-9-2-13z%22%20fill%3D%22%23a51d2d%22%2F%3E%3Ccircle%20cx%3D%2235.5%22%20cy%3D%228.5%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2223.5%22%20width%3D%2234%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2228.5%22%20width%3D%2234%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23dfe6ee%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  transform: rotate(-10deg);
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .6));
 }
 
 @media (max-width: 959.98px) {
-  .holiday-star {
+  .holiday-hat {
     --logo-w: 64px;
     --logo-top: 6px;
-    --star: 10px;
+    --hat-w: 21px;
   }
 }
 
 /* Retro theme swaps the logo for a text wordmark. */
-body[data-theme="retro"] .holiday-star {
+body[data-theme="retro"] .holiday-hat {
   display: none;
 }
 
@@ -170,13 +166,12 @@ body[data-theme="light"] .holiday-snow span {
 @media (prefers-reduced-motion: reduce) {
   .holiday-snow { display: none; }
   .holiday-lights::before,
-  .holiday-lights::after,
-  .holiday-star { animation: none; }
+  .holiday-lights::after { animation: none; }
 }
 
 @media print {
   .holiday-snow,
   .holiday-lights,
-  .holiday-star,
+  .holiday-hat,
   .holiday-greeting { display: none !important; }
 }

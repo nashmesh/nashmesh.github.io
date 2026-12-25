@@ -35,13 +35,13 @@
         nav.appendChild(lights);
     }
 
-    function addStar() {
+    function addHat() {
         var brand = document.querySelector(".nashmesh-brand");
-        if (!brand || brand.querySelector(".holiday-star")) return;
-        var star = document.createElement("span");
-        star.className = "holiday-star";
-        star.setAttribute("aria-hidden", "true");
-        brand.appendChild(star);
+        if (!brand || brand.querySelector(".holiday-hat")) return;
+        var hat = document.createElement("span");
+        hat.className = "holiday-hat";
+        hat.setAttribute("aria-hidden", "true");
+        brand.appendChild(hat);
     }
 
     function addGreeting() {
@@ -83,7 +83,7 @@
 
     function init() {
         addLights();
-        addStar();
+        addHat();
         addGreeting();
         addSnow();
     }
