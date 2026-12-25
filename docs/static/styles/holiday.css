@@ -179,27 +179,6 @@ body[data-theme="retro"] .holiday-nav-greeting {
   }
 }
 
-/* ── Footer greeting ─────────────────────────────────────────────────── */
-
-.holiday-greeting {
-  margin: .35rem 0 0;
-  font-size: .9rem;
-  color: #e8b4b8;
-}
-
-.holiday-greeting::before {
-  content: "\2744\FE0E  ";
-  color: #9fd3ff;
-}
-
-body[data-theme="light"] .holiday-greeting {
-  color: #b33a48;
-}
-
-body[data-theme="light"] .holiday-greeting::before {
-  color: #3a7fc0;
-}
-
 /* ── Light snowfall ──────────────────────────────────────────────────── */
 
 .holiday-snow {
@@ -245,6 +224,5 @@ body[data-theme="light"] .holiday-snow span {
   .holiday-snow,
   .holiday-lights,
   .holiday-hat,
-  .holiday-nav-greeting,
-  .holiday-greeting { display: none !important; }
+  .holiday-nav-greeting { display: none !important; }
 }

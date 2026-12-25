@@ -71,15 +71,6 @@
         if (list) list.insertBefore(make("menu"), list.firstChild);
     }
 
-    function addGreeting() {
-        var tagline = document.querySelector(".nashme-footer-tagline");
-        if (!tagline || document.querySelector(".holiday-greeting")) return;
-        var p = document.createElement("p");
-        p.className = "holiday-greeting";
-        p.textContent = "Merry Christmas & happy holidays from NashMesh";
-        tagline.insertAdjacentElement("afterend", p);
-    }
-
     function addSnow() {
         if (reduceMotion || document.querySelector(".holiday-snow")) return;
         // Keep the full-screen map clear.
@@ -112,7 +103,6 @@
         addLights();
         addHat();
         addNavGreeting();
-        addGreeting();
         addSnow();
     }
 
