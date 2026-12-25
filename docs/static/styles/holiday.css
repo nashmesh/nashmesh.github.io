@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Seasonal: Merry Christmas
+   Enabled by docs/static/js/holiday.js, which adds .holiday-xmas to <html>
+   Dec 1 – Jan 1. All decorations are pointer-events: none and out of flow.
+   ========================================================================== */
+
+.holiday-xmas {
+  --holiday-lights-base: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2218%22%20viewBox%3D%220%200%2096%2018%22%3E%3Cpath%20d%3D%22M0%201.5Q12%207%2024%201.5T48%201.5T72%201.5T96%201.5%22%20fill%3D%22none%22%20stroke%3D%22%233a3f36%22%20stroke-width%3D%221.2%22%2F%3E%3Crect%20x%3D%2210.5%22%20y%3D%224.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%22.6%22%20fill%3D%22%233a3f36%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%23ff4d5e%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%2234.5%22%20y%3D%224.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%22.6%22%20fill%3D%22%233a3f36%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%237bb01f%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%2258.5%22%20y%3D%224.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%22.6%22%20fill%3D%22%233a3f36%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%2282.5%22%20y%3D%224.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%22.6%22%20fill%3D%22%233a3f36%22%2F%3E%3Cellipse%20cx%3D%2284%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%235fb4ff%22%20opacity%3D%22.45%22%2F%3E%3C%2Fsvg%3E");
+  --holiday-lights-a: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2218%22%20viewBox%3D%220%200%2096%2018%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%226.5%22%20fill%3D%22%23ff4d5e%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%23ff4d5e%22%2F%3E%3Cellipse%20cx%3D%2211.1%22%20cy%3D%229.6%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2211%22%20r%3D%226.5%22%20fill%3D%22%23ffd34d%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%23ffd34d%22%2F%3E%3Cellipse%20cx%3D%2259.1%22%20cy%3D%229.6%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+  --holiday-lights-b: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2218%22%20viewBox%3D%220%200%2096%2018%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2211%22%20r%3D%226.5%22%20fill%3D%22%237bb01f%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2236%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%237bb01f%22%2F%3E%3Cellipse%20cx%3D%2235.1%22%20cy%3D%229.6%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2211%22%20r%3D%226.5%22%20fill%3D%22%235fb4ff%22%20opacity%3D%22.28%22%2F%3E%3Cellipse%20cx%3D%2284%22%20cy%3D%2211%22%20rx%3D%222.8%22%20ry%3D%224%22%20fill%3D%22%235fb4ff%22%2F%3E%3Cellipse%20cx%3D%2283.1%22%20cy%3D%229.6%22%20rx%3D%22.8%22%20ry%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ── String of lights along the bottom of the navbar ─────────────────── */
+
+.holiday-xmas .nashmesh-navbar {
+  position: relative;
+}
+
+.holiday-lights,
+.holiday-lights::before,
+.holiday-lights::after {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 96px 18px;
+  pointer-events: none;
+}
+
+.holiday-lights {
+  inset: auto 0 -17px 0;
+  height: 18px;
+  z-index: 2;
+  background-image: var(--holiday-lights-base);
+  /* Fade the ends so the strand doesn't look clipped. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.holiday-lights::before,
+.holiday-lights::after {
+  content: "";
+  animation: holiday-twinkle 3.2s ease-in-out infinite;
+}
+
+.holiday-lights::before {
+  background-image: var(--holiday-lights-a);
+}
+
+.holiday-lights::after {
+  background-image: var(--holiday-lights-b);
+  animation-delay: -1.6s;
+}
+
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .25; }
+}
+
+@media (max-width: 767.98px) {
+  .holiday-lights,
+  .holiday-lights::before,
+  .holiday-lights::after {
+    background-size: 80px 15px;
+  }
+  .holiday-lights {
+    height: 15px;
+    bottom: -14px;
+  }
+}
+
+/* ── Star on top of the skyline in the logo ──────────────────────────── */
+
+.holiday-xmas .nashmesh-brand {
+  position: relative;
+}
+
+/* Logo is 80px wide with 8px top / 4px left margins (64px / 6px / 4px on
+   narrow screens); the star sits between the two spires. */
+.holiday-star {
+  --logo-w: 80px;
+  --logo-top: 8px;
+  --star: 12px;
+  position: absolute;
+  left: calc(4px + var(--logo-w) * .497 - var(--star) / 2);
+  top: calc(var(--logo-top) + var(--logo-w) * .075 - var(--star) / 2);
+  width: var(--star);
+  height: var(--star);
+  pointer-events: none;
+  background: #ffd34d;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 3px rgba(255, 211, 77, .9));
+  animation: holiday-star-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes holiday-star-glow {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(.82);  opacity: .75; }
+}
+
+@media (max-width: 959.98px) {
+  .holiday-star {
+    --logo-w: 64px;
+    --logo-top: 6px;
+    --star: 10px;
+  }
+}
+
+/* Retro theme swaps the logo for a text wordmark. */
+body[data-theme="retro"] .holiday-star {
+  display: none;
+}
+
+/* ── Footer greeting ─────────────────────────────────────────────────── */
+
+.holiday-greeting {
+  margin: .35rem 0 0;
+  font-size: .9rem;
+  color: #e8b4b8;
+}
+
+.holiday-greeting::before {
+  content: "\2744\FE0E  ";
+  color: #9fd3ff;
+}
+
+body[data-theme="light"] .holiday-greeting {
+  color: #b33a48;
+}
+
+body[data-theme="light"] .holiday-greeting::before {
+  color: #3a7fc0;
+}
+
+/* ── Light snowfall ──────────────────────────────────────────────────── */
+
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* below the sticky header (100) */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  will-change: transform;
+  animation:
+    holiday-fall var(--fall, 16s) linear infinite,
+    holiday-sway var(--sway, 3s) ease-in-out infinite alternate;
+}
+
+body[data-theme="light"] .holiday-snow span {
+  background: #9cc4e4;
+}
+
+@keyframes holiday-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, calc(100vh + 20px), 0); }
+}
+
+@keyframes holiday-sway {
+  from { translate: calc(var(--drift, 10px) * -1) 0; }
+  to   { translate: var(--drift, 10px) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow { display: none; }
+  .holiday-lights::before,
+  .holiday-lights::after,
+  .holiday-star { animation: none; }
+}
+
+@media print {
+  .holiday-snow,
+  .holiday-lights,
+  .holiday-star,
+  .holiday-greeting { display: none !important; }
+}
