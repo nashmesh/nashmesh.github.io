@@ -3404,11 +3404,14 @@ html:has(body.map-fullscreen-page) {
   padding: 0 !important;
 }
 
+/* The header bar is a Bootstrap .container (same as base.html), so the nav's
+   width, padding and border match every other page at every breakpoint.
+   Don't override its horizontal padding/width here.
+   flex: none undoes the "body > .container { flex: 1 0 auto }" sticky-footer
+   rule, which would otherwise make the header grow and eat the map's space. */
 .map-fullscreen-page .map-header-bar {
-  flex-shrink: 0;
+  flex: none;
   padding-top: 0 !important;
-  padding-left: 2rem;
-  padding-right: 2rem;
 }
 
 #map-page-wrap {
