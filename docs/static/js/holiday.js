@@ -73,8 +73,9 @@
 
     function addSnow() {
         if (reduceMotion || document.querySelector(".holiday-snow")) return;
-        // Keep the full-screen map clear.
-        if (document.body.classList.contains("map-fullscreen-page")) return;
+        // Snow only falls on the home page.
+        var path = window.location.pathname;
+        if (path !== "/" && path !== "/index.html") return;
 
         var small = window.innerWidth < 768;
         var count = small ? 14 : 30;
