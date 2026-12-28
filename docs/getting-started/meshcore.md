@@ -1,68 +1,54 @@
 <h1 class="page-title-with-logo"><img src="../../static/images/meshcore-logo.png" class="page-title-logo" alt="MeshCore">MeshCore</h1>
 
-## Quick Setup
+## Basic Setup { #quick-setup }
+
+<p style="font-size:0.85em;color:#76869a">Updated for official MeshCore firmware 1.19.0 and app 1.52.0 (December 2026). For older firmware, menu labels and available settings may differ. <a href="https://docs.meshcore.io/">Official documentation</a> · <a href="https://apps.apple.com/us/app/meshcore/id6742354151">iOS app</a> · <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android">Android app</a>.</p>
 
 <div class="content-section content-section--a">
 <h4>Companion</h4>
-
-<div class="fc-step"><span class="fc-step-num">1</span><span>Flash firmware using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>.</span></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>Open Settings → Radio → pick the <strong>USA/Canada</strong> preset, then confirm these values:</span></div>
-
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Attach the correct antenna. Use the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a> to select your exact hardware and latest stable <strong>Companion (BLE)</strong> firmware. Back up settings and identity before upgrading; do not erase an existing MeshCore node just to update it.</div></li>
+<li><div class="meshcore-step-text">Open the official MeshCore app, connect to your node via Bluetooth, and complete onboarding. Give your node a recognizable name. Share your location only if you want it included in adverts. Change any known default BLE PIN when supported.</div></li>
+<li><div class="meshcore-step-text">In <strong>Settings → Radio Settings</strong> (Configure Radio), select the USA/Canada preset and verify Nashville’s values. Tap the check mark to save.</div>
 <div class="fc-settings-list" style="margin:0.3rem 0 0.5rem">
   <div class="fc-setting"><span class="fc-setting-label">Frequency</span><span class="fc-setting-value">910.525 MHz</span></div>
   <div class="fc-setting"><span class="fc-setting-label">Bandwidth</span><span class="fc-setting-value">62.5 kHz</span></div>
   <div class="fc-setting"><span class="fc-setting-label">Spreading Factor</span><span class="fc-setting-value">7</span></div>
   <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Coding Rate</span><span class="fc-setting-value">5</span></div>
-</div>
-
-<div class="fc-step"><span class="fc-step-num">3</span><span>Settings → Experimental → Default Path Hash Size → <strong>2-Byte</strong>.</span></div>
-<div class="fc-step"><span class="fc-step-num">4</span><span>Send an advert to announce yourself to the mesh.</span></div>
-<div class="fc-step"><span class="fc-step-num">5</span><span><em>Optional, proposed:</em> set your default region scope to <code>us-tn-bna</code> for routine chat. See <a href="#regions">Regions</a>.</span></div>
+</div></li>
+<li><div class="meshcore-step-text">Open <strong>Settings → Network Settings → Default Path Hash Size → 2-byte (max 32 hops)</strong>. Save it after selecting the radio preset, since presets can change the hash size. Requires firmware 1.14+; older repeaters may drop 2-byte packets.</div></li>
+<li><div class="meshcore-step-text">Tap the advert/signal icon to announce yourself. Send a zero-hop advert for nearby nodes or a flood advert to reach further. Say hello in Public or try a message on <code>#test</code>; add contacts from Discover for direct messages. To immediately find repeaters you can reach directly, tap <strong>⋯ → Tools → Discover Nearby Nodes → Discover Repeaters</strong>. The results show live link metrics; tap Add for a repeater you want in Contacts.</div></li>
+</ol>
+<p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0">Optional: regions are not required to get started. See <a href="#regions">Regions</a> for per-channel scoping; leave default scope unset until your intended routes are confirmed.</p>
 </div>
 
 <div class="content-section content-section--a" style="margin-top:0.5rem">
 <h4>Repeater</h4>
-
-<div class="fc-step"><span class="fc-step-num">1</span><span>Flash firmware using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>. Updating wirelessly? See <a href="#flashing-over-the-air-ota">OTA Flashing</a>.</span></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>Set radio and reboot:</span></div>
-<div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>set radio 910.525,62.5,7,5</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>reboot</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">3</span><span>Routing and reliability:</span></div>
-<div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>set path.hash.mode 1</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>set multi.acks 1</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>set rxdelay 3</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>set agc.reset.interval 4</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">4</span><span>TX delay: set both values for your neighbor count, check with <code>neighbors</code>:</span></div>
-<table class="fc-table">
-  <thead><tr><th>Neighbors</th><th>txdelay</th><th>direct.txdelay</th></tr></thead>
-  <tbody>
-    <tr><td>0 – 1</td><td>0.3</td><td>0.1</td></tr>
-    <tr><td>2 – 4</td><td>0.5</td><td>0.3</td></tr>
-    <tr><td>5 – 9</td><td>1</td><td>0.5</td></tr>
-    <tr><td>10 – 14</td><td>1.5</td><td>1</td></tr>
-    <tr><td>15 +</td><td>2</td><td>2</td></tr>
-  </tbody>
-</table>
-<div class="copyable-code" style="margin:0.3rem 0 0.2rem"><pre><code>set txdelay &lt;value&gt;</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>set direct.txdelay &lt;value&gt;</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">5</span><span>Advert intervals (zero-hop 60 min, flood 3 hr (180 min)):</span></div>
-<div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>set advert.interval 60</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>set flood.advert.interval 3</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">6</span><span>Set your contact info so other operators can reach you:</span></div>
-<div class="copyable-code" style="margin:0.2rem 0 0.5rem"><pre><code>set owner.info N0CALL | contact | site name</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">7</span><span><em>Optional, proposed:</em> join the Middle TN region hierarchy. See <a href="#regions">Regions</a>.</span></div>
-<div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region put us</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-southeast us</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-tn us-southeast</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-tn-middle us-tn</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put nashmesh</code></pre></div>
-<div class="copyable-code" style="margin:0 0 0"><pre><code>region save</code></pre></div>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Attach the correct antenna and flash the latest stable <strong>Repeater</strong> firmware for your exact board using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>. Back up existing configuration and identity before any firmware update.</div></li>
+<li><div class="meshcore-step-text">Keep the node connected by USB. Open the <a href="https://config.meshcore.io/">MeshCore USB configurator</a>, connect to its serial port, give it a name and (for a fixed site) set its coordinates. Set a unique admin password before deployment. Leave guest access open only if you intend to share public owner information and status.</div></li>
+<li><div class="meshcore-step-text">Set the radio to NashMesh’s preset and reboot. You can use the configurator or enter these individual commands in its Console:</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set radio 910.525,62.5,7,5</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">reboot</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get radio</code></pre></div></li>
+<li><div class="meshcore-step-text">Set the advert path hash to 2 bytes, and confirm repeating is enabled (if it reports off on an intended repeater, set it on using the configurator). The setting only controls the repeater’s own adverts; firmware 1.14+ forwards all supported hash sizes.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set path.hash.mode 1</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get repeat</code></pre></div></li>
+<li><div class="meshcore-step-text">Set the proposed NashMesh repeater advert intervals: zero-hop every 240 minutes (4 hours) and flood every 47 hours. This preserves passive local discovery while reducing shared airtime on the interconnected eastern mesh.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set advert.interval 240</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 47</code></pre></div></li>
+<li><div class="meshcore-step-text">Set public owner contact information (replace the example). Check the clock before deployment; use the remote app’s clock sync if needed.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set owner.info N0CALL | contact | site name</code></pre></div></li>
+<li><div class="meshcore-step-text">Send an advert, then confirm the repeater is discovered and you can log in over the mesh using your new password. Export the final configuration and store the identity securely.</div></li>
+</ol>
+<p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0">Optional: <a href="#repeater-setup">add the proposed region hierarchy</a> after confirming the expected scopes. Advanced tuning is <strong>not required or recommended for every node</strong>; start with the firmware defaults. See <a href="#advanced-settings">Advanced Settings</a> below for reference.</p>
 </div>
 
 ---
 
 ## Guide
+
+<p>Reference material for anyone interested in how MeshCore works. The basic setup above is all you need to start; the tuning controls are optional.</p>
 
 <p style="font-size:0.85em;color:#76869a;margin:0 0 1rem">Want the full reference in print? <a href="#field-cards">Download the Field Cards PDF ↓</a></p>
 
@@ -70,7 +56,7 @@
 
 ##### Radio Settings
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">PRESET <strong>USA/Canada</strong></span>
     <span class="fc-badge">FREQ <strong>910.525 MHz</strong></span>
@@ -85,19 +71,23 @@
   <div class="fc-steps-grid">
     <div class="fc-steps-col">
       <h4>Companion app</h4>
-      <div class="fc-step"><span class="fc-step-num">1</span><span>Pick the <strong>USA/Canada</strong> preset; it loads the right band plan.</span></div>
-      <div class="fc-step"><span class="fc-step-num">2</span><span>Confirm frequency <strong>910.525</strong>, bandwidth <strong>62.5</strong>, SF <strong>7</strong>, CR <strong>5</strong>.</span></div>
-      <div class="fc-step"><span class="fc-step-num">3</span><span>Same values on <strong>every</strong> device: companion and repeater alike.</span></div>
+      <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Select <strong>USA/Canada</strong> under Radio Settings, then verify the values.</div></li>
+      <li><div class="meshcore-step-text">Confirm frequency <strong>910.525</strong>, bandwidth <strong>62.5</strong>, SF <strong>7</strong>, CR <strong>5</strong>.</div></li>
+      <li><div class="meshcore-step-text">Match frequency, bandwidth and spreading factor across the mesh. CR5 is the NashMesh default, but coding rate may vary by packet.</div></li>
+</ol>
     </div>
     <div class="fc-steps-col">
       <h4>Repeater (CLI)</h4>
-      <div class="fc-step"><span class="fc-step-num">1</span><span>Set all four radio params in one command, then reboot to apply.</span></div>
+      <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Set all four radio params in one command, then reboot to apply.</div>
       <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set radio 910.525,62.5,7,5</code></pre></div>
       <div class="copyable-code"><pre><code>reboot</code></pre></div>
-      <div class="copyable-code"><pre><code>get radio</code></pre></div>
+      <div class="copyable-code"><pre><code>get radio</code></pre></div></li>
+</ol>
     </div>
   </div>
-  <p>Frequency, bandwidth and spreading factor together define a LoRa <strong>channel</strong>. If even one differs from the rest of the mesh, your transmissions are unreadable: you'll hear nothing and no one hears you.</p>
+  <p>Frequency, bandwidth and spreading factor together define a LoRa <strong>channel</strong>. If these do not match, ordinary MeshCore nodes generally cannot communicate. Coding rate is described separately below.</p>
   <div class="fc-diagram">
     <svg viewBox="0 0 820 150" role="img" style="width:100%;display:block">
       <g font-family="'Fira Mono',monospace" font-size="14">
@@ -140,7 +130,7 @@
         </circle>
       </g>
     </svg>
-    <p class="fc-caption">Same frequency / bandwidth / spreading factor = a link. Any mismatch = mutual silence.</p>
+    <p class="fc-caption">Match frequency, bandwidth and spreading factor for interoperability.</p>
   </div>
 </div>
 
@@ -148,7 +138,7 @@
 
 #### Frequency
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>910.525 MHz</strong></span>
     <span class="fc-badge">BAND <strong>US 902–928</strong></span>
@@ -196,7 +186,7 @@
 
 #### Bandwidth
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>62.5 kHz</strong></span>
   </div>
@@ -270,7 +260,7 @@
 
 #### Spreading Factor
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>SF7</strong></span>
     <span class="fc-badge">RULE <strong>each +1 ≈ 2× airtime</strong></span>
@@ -367,7 +357,7 @@
 
 #### Coding Rate
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">DEFAULT <strong>CR5 (4/5)</strong></span>
     <span class="fc-badge fc-badge--green">PER-PACKET <strong>· mixable</strong></span>
@@ -437,7 +427,7 @@
     <div class="fc-callout-ic">!</div>
     <div>
       <strong>Coding rate is per-packet: mixing is fine</strong>
-      <p>Unlike frequency, bandwidth and spreading factor, CR rides inside each packet's header. Any receiver reads it and adapts, so a CR8 node and a CR5 node hear each other perfectly. Default to CR5; leave a marginal far node on CR8 until its link firms up.</p>
+      <p>Unlike frequency, bandwidth and spreading factor, CR rides inside each packet's header. Any receiver reads it and adapts, so compatible CR8 and CR5 transmitters can share the same mesh. Successful reception still depends on link quality. Default to CR5; leave a marginal far node on CR8 until its link firms up.</p>
     </div>
   </div>
 </div>
@@ -446,7 +436,7 @@
 
 ##### Airtime
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TYPE <strong>shared resource</strong></span>
     <span class="fc-badge">RULE <strong>one TX at a time</strong></span>
@@ -491,38 +481,21 @@
 
 ---
 
-##### Duty Cycle
-
-<div class="fc-card-header">
-  <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">FIRMWARE DEFAULT <strong>50%</strong></span>
-    <span class="fc-badge">RANGE <strong>1–100%</strong></span>
-    <span class="fc-badge">US <strong>no legal limit</strong></span>
-    <span class="fc-badge">EU <strong>often 1–10%</strong></span>
-  </div>
-</div>
-
-<div class="content-section content-section--b">
-  <p>Duty cycle is the share of time a radio may spend transmitting. After each transmission the firmware holds the radio silent so its long-run on-air time stays under the cap. In the US 902–928 MHz band there's no fixed limit, so the firmware default of 50% is fine and we don't change it.</p>
-</div>
-
----
-
 ### Adverts & Routing
 
 ##### Advert Intervals
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">ZERO-HOP <strong>60 min</strong></span>
-    <span class="fc-badge fc-badge--green">FLOOD <strong>3h</strong></span>
+    <span class="fc-badge fc-badge--green">ZERO-HOP <strong>240 min</strong></span>
+    <span class="fc-badge fc-badge--green">FLOOD <strong>47 h</strong></span>
     <span class="fc-badge">FLOOD range <strong>3–168 h</strong></span>
     <span class="fc-badge">COST <strong>mesh-wide airtime</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>A <strong>zero-hop</strong> advert reaches only nodes in direct range, a quiet local hello. A <strong>flood</strong> advert is rebroadcast by every repeater that hears it, propagating across the entire mesh so far-off nodes learn a route to you.</p>
+  <p>A <strong>zero-hop</strong> advert reaches only nodes in direct range, a quiet local hello. A <strong>flood</strong> advert can be forwarded by eligible repeaters within hop and region limits, helping far-off nodes discover you.</p>
   <div class="fc-diagram">
     <svg viewBox="0 0 820 196" role="img" style="width:100%;display:block">
       <defs><marker id="ai-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#43c4f0"/></marker></defs>
@@ -550,32 +523,34 @@
         <circle class="nm-fx nm-pkt" r="3.2" fill="#43c4f0" opacity="0.95"><animateMotion dur="2.12s" begin="-0.13s" repeatCount="indefinite" calcMode="linear" path="M615 147 L763 141"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.86;1" dur="2.12s" begin="-0.13s" repeatCount="indefinite"/></circle>
       </g>
     </svg>
-    <p class="fc-caption">Zero-hop is a quiet local "I'm here." A flood advert propagates across the entire mesh, powerful and expensive.</p>
+    <p class="fc-caption">Zero-hop is a quiet local "I'm here." A flood advert can reach multiple repeaters and consumes shared airtime.</p>
   </div>
   <div class="fc-settings-list" style="margin-top:0.75rem">
-    <div class="fc-setting"><span class="fc-setting-label">Zero-Hop <span style="color:#4a586a">set advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">60 min</span></div>
-    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Flood <span style="color:#4a586a">set flood.advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">3h</span></div>
+    <div class="fc-setting"><span class="fc-setting-label">Zero-Hop <span style="color:#4a586a">set advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">240 min</span></div>
+    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Flood <span style="color:#4a586a">set flood.advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">47 h</span></div>
   </div>
-  <p style="font-size:0.85em;color:#76869a;margin-top:0.5rem">3 hours is the firmware minimum, chosen while the mesh is still growing so new nodes discover routes fast. As density increases, raise the flood interval to reclaim airtime.</p>
-  <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set advert.interval 60</code></pre></div>
-  <div class="copyable-code"><pre><code>set flood.advert.interval 3</code></pre></div>
+  <p>For stable NashMesh repeaters, <strong>47-hour floods / 240-minute zero-hop</strong> is the proposed network-friendly baseline, pending coordinator feedback. It matches <a href="https://neome.sh/docs/MeshCore/meshcore-getting-started/">NEO Mesh</a>. The flood interval also matches the <a href="https://github.com/meshcore-dev/MeshCore/blob/repeater-v1.19.0/docs/cli_commands.md#view-or-change-the-flood-advert-interval">MeshCore 1.19 firmware default</a>, <a href="https://bostonme.sh/docs/MeshCore/meshcore-getting-started/">Greater Boston Mesh</a>, and <a href="https://pugetmesh.org/meshcore/repeater_setup/">Puget Mesh</a>, which default to zero-hop off. Compared with our old 3-hour flood and 60-minute local intervals, the new proposal sends about 94% fewer scheduled flood adverts and 75% fewer local adverts per repeater. The 47-hour timing also shifts the time of day by one hour each cycle. Existing repeaters may retain their older saved values; check them explicitly.</p>
+  <p><strong>Why keep zero-hop enabled?</strong> Six local advertisements per day help passive discovery and link monitoring without forwarding them across the mesh. On redundant or congested sites, operators may turn off zero-hop with <code>set advert.interval 0</code>. The app’s Discover Nearby Nodes tool can find directly reachable repeaters even with periodic zero-hop off, but its response is not a signed advert with position and timestamp; see <a href="https://github.com/meshcore-dev/MeshCore/issues/3611">the discovery limitation discussion</a>. For a new repeater, send one manual flood advert after setup rather than keeping a short scheduled interval. Leave the advert-specific flood-hop limit at the firmware default of 8 unless coordinated with local operators.</p>
+  <p style="font-size:0.85em;color:#76869a;margin-top:0.5rem">Nearby groups also reduce advert traffic: <a href="https://tennmesh.com/settings/">TennMesh East TN</a> recommends zero-hop off and a 90-hour flood, while its published Middle/West TN values are still 60 minutes and 3 hours. <a href="https://roanokemesh.org/meshcore-repeaters/">Roanoke VA Mesh</a> recommends 71-hour floods, and <a href="https://www.athensradioclub.org/meshtastic">Northeast Georgia</a> recommends 47-hour floods. This is a proposed NashMesh update, not a claim that every Tennessee group has adopted it.</p>
+  <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set advert.interval 240</code></pre></div>
+  <div class="copyable-code"><pre><code>set flood.advert.interval 47</code></pre></div>
 </div>
 
 ---
 
 #### Discovery & Adverts
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">ADVERT <strong>name · pos · key</strong></span>
     <span class="fc-badge fc-badge--green">SIGNED <strong>anti-spoof</strong></span>
     <span class="fc-badge">CLIENTS <strong>on demand</strong></span>
-    <span class="fc-badge">REPEATERS <strong>~12 h flood</strong></span>
+    <span class="fc-badge">REPEATERS <strong>47 h NashMesh flood</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>A new MeshCore mesh feels dead by design. Nodes stay quiet; until two have each received the other's <strong>advert</strong>, they won't appear in each other's contacts, even on the same channel. An advert is a signed broadcast of your <strong>name, position, and public key</strong>: the handshake that makes private messaging possible.</p>
+  <p>Nodes announce themselves via signed adverts containing a public key, name and optional location. Depending on auto-add settings, new nodes may appear in Discover instead of Contacts. Both parties need each other’s public keys and saved contacts for DMs; an advert or a <a href="https://docs.meshcore.io/qr_codes/">contact QR code/link</a> can provide them.</p>
   <div class="fc-diagram">
     <svg viewBox="0 0 820 140" role="img" style="width:100%;display:block">
       <g font-family="'Fira Mono',monospace" font-size="13.0">
@@ -596,7 +571,7 @@
         <circle class="nm-fx nm-pkt" r="3.2" fill="#60a5fa" opacity="0.95"><animateMotion dur="2.46s" begin="-2.13s" repeatCount="indefinite" calcMode="linear" path="M514 80 L696 80"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.86;1" dur="2.46s" begin="-2.13s" repeatCount="indefinite"/></circle>
       </g>
     </svg>
-    <p class="fc-caption">On the same channel you can both use Public, but DMs need a traded advert first.</p>
+    <p class="fc-caption">On the same channel you can use Public; DMs require both parties to have the other’s contact.</p>
   </div>
 </div>
 
@@ -604,7 +579,7 @@
 
 #### Path Hash Mode
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">RECOMMENDED <strong>2-byte</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (1-byte)</strong></span>
@@ -614,7 +589,7 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>With a one-byte path ID there are only <strong>256</strong> possible values. On a mesh of hundreds of nodes, two repeaters inevitably share one, which muddies path diagnostics and triggers <strong>false loop-detection hits</strong>. Two-byte IDs (65,536) make collisions vanish.</p>
+  <p>With a one-byte path ID there are only <strong>256</strong> possible values. On a mesh of hundreds of nodes, two repeaters are likely to share one, which muddies path diagnostics and triggers <strong>false loop-detection hits</strong>. Two-byte IDs (65,536 possibilities) reduce collisions substantially, but do not eliminate them.</p>
   <div class="fc-diagram">
     <svg viewBox="0 0 820 122" role="img" style="width:100%;display:block">
       <defs>
@@ -669,22 +644,44 @@
       <div class="fc-level-rows">
         <div class="fc-level-row"><span>unique IDs</span><strong>16.7 M</strong></div>
         <div class="fc-level-row"><span>max hops</span><strong>21</strong></div>
-        <div class="fc-level-row"><span>collisions</span><strong>none</strong></div>
+        <div class="fc-level-row"><span>collisions</span><strong>very rare</strong></div>
       </div>
       <p class="fc-level-note">Some run 3-byte; the 21-hop cap keeps floods more local.</p>
     </div>
   </div>
-  <p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0.3rem"><strong>Companion:</strong> Gear → Experimental Settings → Default Path Hash Size → 2-Byte</p>
-  <p style="font-size:0.85em;color:#76869a;margin:0 0 0.5rem"><strong>Repeater (CLI):</strong></p>
+  <p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0.3rem"><strong>Companion:</strong> Settings → Network Settings → Default Path Hash Size → 2-byte</p>
+  <p style="font-size:0.85em;color:#76869a;margin:0 0 0.5rem"><strong>Repeater (CLI or Remote Management → Settings → Network Settings):</strong> Only controls the repeater’s own adverts; firmware 1.14+ forwards 1-, 2- and 3-byte packets regardless. Older repeaters drop multibyte packets.</p>
   <div class="copyable-code"><pre><code>set path.hash.mode 1</code></pre></div>
-  <div class="copyable-code"><pre><code>get path.hash.mode  # 0=1B · 1=2B · 2=3B</code></pre></div>
+  <div class="copyable-code"><pre><code>get path.hash.mode</code></pre></div>
 </div>
 
 ---
 
-##### Loop Detection
+<details id="advanced-settings" class="content-section content-section--b" style="margin:1rem 0">
+<summary style="cursor:pointer;font-weight:700;padding:0.5rem 0">ADVANCED SETTINGS (OPTIONAL)</summary>
 
-<div class="fc-card-header">
+<p>These controls are reference material for experienced operators who want to experiment or troubleshoot. None of the tuning changes below is required or recommended as a universal setup step. Check the current values, make one change at a time, measure delivery and latency, and roll back if performance drops. See the <a href="https://docs.meshcore.io/cli_commands/">official CLI reference</a>.</p>
+
+<h5 id="duty-cycle">Duty Cycle</h5>
+
+<div class="fc-card-header meshcore-card-meta">
+  <div class="fc-badges">
+    <span class="fc-badge fc-badge--green">FIRMWARE DEFAULT <strong>50%</strong></span>
+    <span class="fc-badge">RANGE <strong>1–100%</strong></span>
+    <span class="fc-badge">US <strong>check regulations</strong></span>
+    <span class="fc-badge">EU <strong>often 1–10%</strong></span>
+  </div>
+</div>
+
+<div class="content-section content-section--b">
+  <p>Duty cycle is the share of time a radio may spend transmitting. After each transmission the firmware holds the radio silent so its long-run on-air time stays under the cap. NashMesh does not recommend changing the default merely to increase airtime. A duty-cycle setting is not permission to transmit; use hardware, antennas, power and modulation that comply with the applicable <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C/section-15.247">FCC rules</a> (including other applicable Part 15 provisions).</p>
+</div>
+
+<hr>
+
+<h5 id="loop-detection">Loop Detection</h5>
+
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">DEFAULT <strong>off</strong></span>
     <span class="fc-badge">PAIRS <strong>path hash mode</strong></span>
@@ -693,7 +690,7 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>Every repeater that hears a flood packet rebroadcasts it. If a faulty node keeps changing its path ID or a packet loops, the mesh can amplify it into a storm. Loop detection stops a healthy repeater from being an amplifier: it checks whether its own ID already appears in the path, and if so, drops the packet.</p>
+  <p>Eligible repeaters relay flood packets within their routing and region limits. Loop detection can suppress packets carrying repeated occurrences of the repeater’s own path hash. Thresholds depend on the mode and packet hash size; hash collisions can cause false positives.</p>
   <div class="fc-levels" style="grid-template-columns:repeat(4,1fr)">
     <div class="fc-level" style="opacity:0.6">
       <div class="fc-level-name" style="color:#4a586a">Off</div>
@@ -708,7 +705,7 @@
       <div class="fc-level-tag">very lax</div>
       <div class="fc-level-rows">
         <div class="fc-level-row"><span>1-byte</span><strong>4+ hits</strong></div>
-        <div class="fc-level-row"><span>2-byte</span><strong>2+ hits</strong></div>
+        <div class="fc-level-row"><span>2-byte</span><strong>2+ hits</strong></div><div class="fc-level-row"><span>3-byte</span><strong>1+ hit</strong></div>
       </div>
       <p class="fc-level-note">Rarely fires on a hop-limited mesh.</p>
     </div>
@@ -717,51 +714,51 @@
       <div class="fc-level-tag">balanced</div>
       <div class="fc-level-rows">
         <div class="fc-level-row"><span>1-byte</span><strong>2+ hits</strong></div>
-        <div class="fc-level-row"><span>2-byte</span><strong>1+ hit</strong></div>
+        <div class="fc-level-row"><span>2-byte</span><strong>1+ hit</strong></div><div class="fc-level-row"><span>3-byte</span><strong>1+ hit</strong></div>
       </div>
-      <p class="fc-level-note">Catches real loops; false-positive risk stays low.</p>
+      <p class="fc-level-note">May catch loops with fewer false drops than strict on 1-byte packets.</p>
     </div>
     <div class="fc-level">
       <div class="fc-level-name" style="color:#ff6678">Strict</div>
       <div class="fc-level-tag">aggressive</div>
       <div class="fc-level-rows">
         <div class="fc-level-row"><span>1-byte</span><strong>1+ hit</strong></div>
-        <div class="fc-level-row"><span>2-byte</span><strong>1+ hit</strong></div>
+        <div class="fc-level-row"><span>2-byte</span><strong>1+ hit</strong></div><div class="fc-level-row"><span>3-byte</span><strong>1+ hit</strong></div>
       </div>
       <p class="fc-level-note">Risky on 1-byte paths; prefix collisions cause false drops.</p>
     </div>
   </div>
   <div class="copyable-code" style="margin-top:0.75rem"><pre><code>set loop.detect moderate</code></pre></div>
-  <div class="copyable-code"><pre><code>get loop.detect  # verify</code></pre></div>
+  <div class="copyable-code"><pre><code>get loop.detect</code></pre></div>
 </div>
 
----
+<hr>
 
-##### Multi-Acks
+<h5 id="multi-acks">Multi-Acks</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">NASHMESH <strong>1 (on)</strong></span>
+    <span class="fc-badge">OPTIONAL EXAMPLE <strong>1 (on)</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (off)</strong></span>
     <span class="fc-badge">HELPS <strong>remote admin</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>When you send a command to a repeater remotely, the node acts on it and sends back an ACK. Over several hops, that single confirmation can die on the return path, leaving you unsure whether to resend. Multi-acks sends <strong>two confirmations instead of one</strong>, which dramatically increases the chance at least one arrives.</p>
+  <p>Multi-ACKs permits extra ACK transmissions to improve the chance acknowledgements arrive over lossy paths. It increases airtime and is not a guarantee of delivery or a duplicate of every remote CLI reply. The NashMesh tuning value below is an optional example, not required.</p>
   <div class="copyable-code"><pre><code>set multi.acks 1</code></pre></div>
-  <div class="copyable-code"><pre><code>get multi.acks  # 0 = off · 1 = on</code></pre></div>
+  <div class="copyable-code"><pre><code>get multi.acks</code></pre></div>
 </div>
 
----
+<hr>
 
-### Timing & Signal Tuning
+<h3 id="timing-signal-tuning">Timing &amp; Signal Tuning</h3>
 
-##### RX Delay
+<h5 id="rx-delay">RX Delay</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">NASHMESH <strong>3</strong></span>
+    <span class="fc-badge">OPTIONAL EXAMPLE <strong>3</strong></span>
     <span class="fc-badge">DEFAULT <strong>0</strong></span>
     <span class="fc-badge">STATUS <strong>experimental</strong></span>
     <span class="fc-badge">EFFECT <strong>prefers clean paths</strong></span>
@@ -769,26 +766,26 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>In a flood, every repeater that hears a packet rebroadcasts it, including nodes that barely caught it. Those weak-signal repeats spend airtime and add congestion without improving delivery. RX delay adds a short processing delay scaled to signal quality: <strong>strong-signal copies are handled immediately; weak ones wait</strong>. By the time a weak copy would be processed, the packet has usually already propagated and it's dropped as a duplicate.</p>
+  <p>Eligible repeaters can relay the same flood, including nodes with weaker received signals. Those redundant transmissions can increase congestion. RX delay adds a short processing delay scaled to signal quality: <strong>strong-signal copies are handled immediately; weak ones wait</strong>. If the packet has already been relayed by a stronger path, the weaker copy may be suppressed. This remains experimental; leave the default unless testing or troubleshooting.</p>
   <div class="copyable-code"><pre><code>set rxdelay 3</code></pre></div>
-  <div class="copyable-code"><pre><code>get rxdelay  # experimental · range 0–20</code></pre></div>
+  <div class="copyable-code"><pre><code>get rxdelay</code></pre></div>
 </div>
 
----
+<hr>
 
-##### TX Delay
+<h5 id="tx-delay">TX Delay</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TUNED BY <strong>neighbor count</strong></span>
-    <span class="fc-badge">DEFAULT <strong>0.5 / 0.2</strong></span>
+    <span class="fc-badge">UPSTREAM REPEATER DEFAULT <strong>0.5 / 0.3</strong></span>
     <span class="fc-badge">RANGE <strong>0–2</strong></span>
     <span class="fc-badge">SCOPE <strong>flood + direct</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>When multiple repeaters hear the same flood packet and rebroadcast it at the same instant, their signals <strong>collide and the packet is lost</strong>. TX delay staggers when each repeater fires by adding a random wait window; the more neighbors competing, the wider the window needs to be.</p>
+  <p>When multiple repeaters hear the same flood packet and rebroadcast it at the same instant, their signals <strong>collide and the packet is lost</strong>. TX delay staggers when each repeater fires by adding a random wait window; more competing retransmissions may benefit from a larger window at the cost of latency. These values are dimensionless factors, not seconds.</p>
   <div class="fc-diagram">
     <svg viewBox="0 0 820 118" role="img" style="width:100%;display:block">
       <g font-family="'Fira Mono',monospace" font-size="14">
@@ -820,18 +817,18 @@
     <tr><td>15 +</td><td>2</td><td>2</td></tr>
   </tbody>
 </table>
-  <p style="font-size:0.82em;color:#76869a;margin:0.4rem 0 0.5rem">Check your count with the <code>neighbors</code> command, and revisit these as the node sees more over time.</p>
+  <p style="font-size:0.82em;color:#76869a;margin:0.4rem 0 0.5rem">This table is optional community tuning guidance, not a firmware requirement. Use the app’s full repeater Neighbours list. To learn which repeaters are directly reachable from this repeater, open <strong>Neighbours → ⋯ → Discover Neighbours</strong>, or run <code>discover.neighbors</code> in its CLI. Wait up to a minute for replies and refresh the list. This sends a zero-hop discovery request from the repeater itself, not from your companion; known direct neighbours and their measured SNR are updated as responses arrive. The plain <code>neighbors</code> command returns a limited summary (up to eight recent entries). Check <code>get txdelay</code> and <code>get direct.txdelay</code> for actual device defaults (the USB UI may label a different direct default).</p>
   <div class="copyable-code"><pre><code>set txdelay 0.5</code></pre></div>
   <div class="copyable-code"><pre><code>set direct.txdelay 0.3</code></pre></div>
 </div>
 
----
+<hr>
 
-##### AGC Reset Interval
+<h5 id="agc-reset-interval">AGC Reset Interval</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">NASHMESH <strong>4 sec</strong></span>
+    <span class="fc-badge">OPTIONAL EXAMPLE <strong>4 sec</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (off)</strong></span>
     <span class="fc-badge">STEP <strong>multiples of 4</strong></span>
     <span class="fc-badge">FOR <strong>elevated nodes</strong></span>
@@ -839,18 +836,18 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>The SX1262 radio's automatic gain control can get stuck when hit by a strong out-of-band signal: a broadcast tower, a cell site, a nearby handheld. When it does, the noise floor pins at −120 dBm and the repeater goes deaf to weak signals until power-cycled. On an unattended hilltop node, that's a dead repeater nobody notices. Setting an interval makes the firmware reset the AGC on a timer so it recovers on its own, no reboot, no climb.</p>
+  <p>Some SX1262-based boards can suffer receive deafness after strong interference. A reading of −120 dBm alone does not establish deafness: it is also a reporting floor. If reception actually degrades, a periodic AGC reset may help, but is not a guaranteed cure. Check reception and hardware first; see <a href="https://github.com/meshcore-dev/MeshCore/issues/1716">upstream issue #1716</a>.</p>
   <div class="copyable-code"><pre><code>set agc.reset.interval 4</code></pre></div>
-  <div class="copyable-code"><pre><code>get agc.reset.interval  # seconds · 0 = off</code></pre></div>
+  <div class="copyable-code"><pre><code>get agc.reset.interval</code></pre></div>
 </div>
 
----
+<hr>
 
-#### Reading Your Signal
+<h4 id="reading-your-signal">Reading Your Signal</h4>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">SOURCE <strong>stats-radio / app</strong></span>
+    <span class="fc-badge fc-badge--green">SOURCE <strong>USB stats-radio / remote Status</strong></span>
     <span class="fc-badge">UNITS <strong>dBm · dB</strong></span>
     <span class="fc-badge fc-badge--green">KEY METRIC <strong>SNR</strong></span>
     <span class="fc-badge">LoRa <strong>decodes below noise</strong></span>
@@ -858,7 +855,7 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p><strong>RSSI</strong> is how strong the incoming signal is. The <strong>noise floor</strong> is the ambient RF racket your receiver sits in. <strong>SNR</strong> is how far the signal stands above that noise (roughly RSSI minus the noise floor) and it's the single best gauge of link quality.</p>
+  <p><strong>RSSI</strong> is how strong the incoming signal is. The <strong>noise floor</strong> is the ambient RF racket your receiver sits in. <strong>SNR</strong> is how far the signal stands above that noise (roughly RSSI minus the noise floor) and is an important indicator of link quality alongside actual delivery rate.</p>
   <table class="fc-table fc-table--signal" style="margin-top:0.5rem">
     <thead>
       <tr>
@@ -889,9 +886,9 @@
       </tr>
     </tbody>
   </table>
-  <p style="font-size:0.82em;color:#76869a;margin:0.4rem 0 0.5rem">* LoRa decodes <strong>below</strong> the noise floor; negative SNR still works. At NashMesh's SF7 the limit is about −7.5 dB.</p>
-  <div class="copyable-code"><pre><code>stats-radio  # noise floor · last RSSI/SNR</code></pre></div>
-  <div class="copyable-code"><pre><code>neighbors    # who you hear, with SNR</code></pre></div>
+  <p style="font-size:0.82em;color:#76869a;margin:0.4rem 0 0.5rem">* LoRa decodes <strong>below</strong> the noise floor; negative SNR still works. At NashMesh's SF7, nominal demodulation threshold is around −7.5 dB; this table is illustrative, not a hard pass/fail test. RF environments and receivers vary.</p>
+  <p>Use <code>stats-radio</code> on USB serial, or view the repeater Status screen remotely. <code>neighbors</code> lists eight recent adverts.</p><div class="copyable-code"><pre><code>stats-radio</code></pre></div>
+  <div class="copyable-code"><pre><code>neighbors</code></pre></div>
   <div class="fc-callout">
     <div class="fc-callout-ic">!</div>
     <div>
@@ -901,31 +898,37 @@
   </div>
 </div>
 
+<h4 id="power-saving-optional">Power saving (optional)</h4>
+
+<p>Stock MeshCore and custom firmware may offer different power-saving behavior. Check the documentation for your exact hardware and firmware; on a mains-powered repeater, prioritize continuous, reliable reception over power savings. EasySkyMesh features such as RXPS and battery control are specific to that fork; do not assume these commands exist on official builds.</p>
+
+</details>
+
 ---
 
 ### Access & Messaging
 
 ##### Access & Admin
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">ADMIN <strong>full control</strong></span>
-    <span class="fc-badge">GUEST <strong>read-only</strong></span>
+    <span class="fc-badge">GUEST <strong>limited access</strong></span>
     <span class="fc-badge">DEFAULT <strong>password = "password"</strong></span>
-    <span class="fc-badge">REACH <strong>BLE / mesh</strong></span>
+    <span class="fc-badge">REACH <strong>USB / LoRa</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>Every repeater ships with the admin door unlocked: the default admin password is the literal word <code>password</code>, and it's publicly known. Until you change it, anyone can reconfigure your node. A separate guest password controls read-only access; leave it blank and anyone can read your node's info without logging in.</p>
-  <p>The companion app's Remote Management reaches a node two ways: over Bluetooth when you're beside it, or across the mesh over LoRa when you're not, routed through your companion node with no internet involved.</p>
+  <p>The standard repeater firmware defaults to the publicly known admin password <code>password</code>. Set a unique password before deployment using the USB configurator or <code>password &lt;new_password&gt;</code>. A blank guest password permits limited public information access. Firmware 1.19 adds a separate <code>ro.password</code> for full read-only telemetry/subscriptions. Use distinct passwords; review ACL entries and remove unwanted admins. Never publish passwords, private keys or configuration backups.</p>
+  <p>Remote Management connects to your companion via Bluetooth, USB or supported Wi-Fi. The companion then sends remote commands over LoRa. Direct local repeater configuration is available by USB through the official configurator.</p>
 </div>
 
 ---
 
 ##### Owner Info
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">COMMAND <strong>set owner.info</strong></span>
     <span class="fc-badge">FIRMWARE <strong>1.12+</strong></span>
@@ -944,23 +947,23 @@
 
 #### Direct Messages
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">PRIVATE <strong>1-to-1</strong></span>
     <span class="fc-badge fc-badge--green">END-TO-END <strong>encrypted</strong></span>
-    <span class="fc-badge">REQUIRES <strong>traded advert</strong></span>
+    <span class="fc-badge">REQUIRES <strong>mutual contacts</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>A MeshCore DM is encrypted to <strong>one contact's public key</strong>: only they can read it. The first DM floods the mesh so it can reach the recipient regardless of where they are; once a route is established, subsequent messages follow that path. Two nodes can't DM each other until each has received the other's advert (the key exchange; see Discovery &amp; Adverts).</p>
+  <p>A MeshCore DM is encrypted to <strong>one contact's public key</strong>: only they can read it. When no path is known, a DM can flood within the allowed scope and hop limits. Once a path is learned, later messages can follow it. The sender and recipient must have each other’s public keys and contacts added (via advert or contact QR/link). Current apps allow direct and flood retries to be configured in Message Settings.</p>
 </div>
 
 ---
 
 #### Channels
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TYPE <strong>group · shared key</strong></span>
     <span class="fc-badge">NASHMESH <strong>#tn-* · #bna-*</strong></span>
@@ -969,7 +972,7 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>A channel is a group room secured by one symmetric key (AES) that every member shares. Anyone with the key reads and sends; anyone without it just hears noise. Unlike a DM, a channel message is a flood: it spreads across every repeater with no delivery confirmation.</p>
+  <p>A channel is a group room using a shared encryption key. Anyone with the key can read and send messages; the standard Public and predictable hashtag channel keys are not private. Use a securely shared random key for a private channel. Group messages flood through eligible repeaters, without per-recipient delivery confirmation.</p>
   <div class="fc-settings-list" style="margin-top:0.5rem">
     <div class="fc-setting"><span class="fc-setting-label fc-cat-label">Regional</span><span class="fc-setting-value"></span></div>
     <div class="fc-setting"><span class="fc-setting-label"><code>#tn-middle</code></span><span class="fc-setting-value" style="font-weight:400;color:#76869a">all of Middle Tennessee</span></div>
@@ -997,7 +1000,7 @@
 
 #### Channels vs Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">CHANNELS <strong>1-byte hash</strong></span>
     <span class="fc-badge">REGIONS <strong>2-byte hash</strong></span>
@@ -1021,7 +1024,7 @@
       <p style="margin:0 0 0.4rem;color:#76869a;font-size:0.9em">"Where the message gets forwarded"</p>
       <ul style="margin:0;padding-left:1.1em;color:#c9d6e3">
         <li>Controls repeater retransmission rules on the RF layer.</li>
-        <li>Region names compile into a fixed 2-byte transport hash over the air.</li>
+        <li>Region names are represented by a 2-byte transport code; scoped packets use a 4-byte transport-code field.</li>
       </ul>
     </div>
   </div>
@@ -1057,13 +1060,13 @@
         <circle class="nm-fx nm-pkt" r="3.2" fill="#37e08a" opacity="0.95"><animateMotion dur="2.1s" begin="-0.0s" repeatCount="indefinite" calcMode="linear" path="M499 95 L591 95"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.86;1" dur="2.1s" begin="-0.0s" repeatCount="indefinite"/></circle>
       </g>
     </svg>
-    <p class="fc-caption">Channel decides who can actually decrypt a packet (B has the key, C doesn't). Region decides whether it's close enough on the RF layer to receive one at all.</p>
+    <p class="fc-caption">Channel decides who can actually decrypt a packet (B has the key, C doesn't). Region controls forwarding, not who can receive a radio transmission or decrypt it.</p>
   </div>
   <div class="fc-callout" style="margin-top:0.75rem">
     <div class="fc-callout-ic">!</div>
     <div>
       <strong>A channel does not limit RF propagation</strong>
-      <p>A message on a local channel still floods every distant repeater in range if its region isn't scoped. Long region names like <code>us-tn-bna</code> cost <strong>zero</strong> extra airtime bytes, so there's no tradeoff to scoping aggressively.</p>
+      <p>A local channel can still flood through eligible repeaters if unscoped. Region names are encoded to a fixed-size value: longer names do not add more bytes, but scoped packets add a four-byte transport-code field compared with unscoped packets. Scoping can reduce network-wide repeats; it is not a privacy boundary.</p>
     </div>
   </div>
 </div>
@@ -1072,7 +1075,7 @@
 
 #### Hierarchy & Propagation
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TOP-DOWN <strong>cascades to child-regions</strong></span>
     <span class="fc-badge">BOTTOM-UP <strong>blocked at parent-region</strong></span>
@@ -1080,15 +1083,15 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>Regions nest into a hierarchy, and traffic only cascades one direction.</p>
+  <p>Regions nest into a hierarchy. The following describes the proposed forwarding arrangement when repeaters actually carry the listed scopes and allow floods. Geography alone does not configure a repeater.</p>
   <div class="fc-steps-grid">
     <div class="fc-steps-col">
       <h4>Top-down (allowed)</h4>
-      <p>Messages sent on a parent-region (e.g. <code>us-tn</code>) automatically deliver down to child-region repeaters (<code>us-tn-middle</code>, <code>us-tn-bna</code>). Great for statewide alerts.</p>
+      <p>Messages sent on a parent-region (e.g. <code>us-tn</code>) can be forwarded through repeaters configured to allow the parent scope as well as their local child scope (<code>us-tn-middle</code>, <code>us-tn-bna</code>). Great for statewide alerts.</p>
     </div>
     <div class="fc-steps-col">
       <h4>Bottom-up (blocked)</h4>
-      <p>Local chatter sent on a child-region (<code>us-tn-bna</code>) is ignored by parent-region-only backbones (<code>us-southeast</code>). Protects wide-area airtime.</p>
+      <p>Local chatter sent on a child-region (<code>us-tn-bna</code>) is not forwarded by backbones that only allow other regions (<code>us-southeast</code>). Protects wide-area airtime.</p>
     </div>
   </div>
   <div class="fc-diagram" style="margin-top:0.5rem">
@@ -1124,7 +1127,7 @@
         <circle class="nm-fx nm-pkt" r="3" fill="#37e08a" opacity="0.95"><animateMotion dur="1.3s" begin="-1.0s" repeatCount="indefinite" calcMode="linear" path="M520 55 L640 55"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.86;1" dur="1.3s" begin="-1.0s" repeatCount="indefinite"/></circle>
       </g>
     </svg>
-    <p class="fc-caption">Traffic cascades top-down through the hierarchy, but a parent-region-only backbone ignores traffic sent on a child-region. <code>nashmesh</code> sits outside the chain entirely.</p>
+    <p class="fc-caption">Permitted parent scopes reach repeaters carrying those scopes; a repeater that does not allow the child scope will not forward its traffic. <code>nashmesh</code> sits outside the chain entirely.</p>
   </div>
   <p style="font-size:0.85em;color:#76869a;margin-top:0.5rem">High-profile repeaters can carry multiple regions at once to bridge interstate corridors cleanly.</p>
 </div>
@@ -1133,7 +1136,7 @@
 
 #### Proposed Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">STATUS <strong>proposed</strong></span>
     <span class="fc-badge">FROM <strong>Aug 19, 2026 meetup</strong></span>
@@ -1183,32 +1186,55 @@
 
 #### Repeater Setup
 
-<div class="fc-card-header">
-  <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">COMMAND <strong>region put</strong></span>
-    <span class="fc-badge">SAVE <strong>region save</strong></span>
+<div class="content-section content-section--b">
+<p>Optional: add the proposed regions to a Nashville-area repeater. Inspect the existing table first with <code>region</code>. Keep unrelated regions, and leave unscoped traffic (<code>*</code>) allowed during the transition unless local operators agree otherwise. Use the app’s region management screen or the following CLI methods.</p>
+<p><strong>What the commands mean:</strong> <code>region put &lt;new-region&gt; [parent-region]</code>. The second name is the parent, not a duplicate region. The resulting hierarchy is:</p>
+<pre class="meshcore-region-tree" aria-label="Resulting region hierarchy"><code>*
+├── us
+│   └── us-southeast
+│       └── us-tn
+│           └── us-tn-middle
+│               └── us-tn-bna
+└── nashmesh</code></pre>
+
+<h4>Add individual regions</h4>
+<p>Run the individual commands from top to bottom. Each has its own copy button.</p>
+<p style="margin:0.65rem 0 0.15rem"><strong>United States</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us</code></pre></div>
+<p style="margin:0.65rem 0 0.15rem"><strong>Southeast</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-southeast us</code></pre></div>
+<p style="margin:0.65rem 0 0.15rem"><strong>Tennessee</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn us-southeast</code></pre></div>
+<p style="margin:0.65rem 0 0.15rem"><strong>Middle Tennessee</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn-middle us-tn</code></pre></div>
+<p style="margin:0.65rem 0 0.15rem"><strong>Nashville metro</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn-bna us-tn-middle</code></pre></div>
+<p style="margin:0.65rem 0 0.15rem"><strong>NashMesh (standalone)</strong></p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put nashmesh</code></pre></div>
+
+<hr style="margin:1.2rem 0">
+<div class="fc-callout" style="margin-top:0.75rem">
+  <div class="fc-callout-ic">+</div>
+  <div style="min-width:0;width:100%">
+    <strong>OR ADD ALL WITH ONE COMMAND</strong>
+    <p>Verified in MeshCore 1.19.0. Copy the single command below instead of entering the six individual commands. The <code>|*</code> returns to the root so <code>nashmesh</code> is a separate region.</p>
+    <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region def us us-southeast us-tn us-tn-middle us-tn-bna|* nashmesh</code></pre></div>
+    <p>Existing named regions may be reparented and set to allow floods; inspect your configuration before running this. If the firmware does not support <code>region def</code>, use the individual commands. See the <a href="https://github.com/meshcore-dev/MeshCore/blob/repeater-v1.19.0/docs/cli_commands.md#define-region-hierarchy-single-line">versioned CLI reference</a>.</p>
   </div>
 </div>
+<hr style="margin:1.2rem 0">
 
-<div class="content-section content-section--b">
-  <p>Builds the top-down hierarchy of parent-regions and child-regions from the table above on a repeater, then saves it to flash.</p>
-  <div class="fc-step"><span class="fc-step-num">1</span><span><em>If regions are already defined on your repeater</em>, clear them first with <code>region remove &lt;name&gt;</code> for each one (child-regions before parent-regions), or use the Manage Region UI. See <a href="#editing-regions">Editing Regions</a>.</span></div>
-  <div class="fc-step"><span class="fc-step-num">2</span><span>Build the hierarchy top-down:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region put us</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-southeast us</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-tn us-southeast</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.2rem"><pre><code>region put us-tn-middle us-tn</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div>
-  <div class="fc-step"><span class="fc-step-num">3</span><span>Add the standalone local/tactical scope and save to flash:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region put nashmesh</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0"><pre><code>region save</code></pre></div>
+<h4>Verify and save (required for either method)</h4>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region</code></pre></div>
+<p>Confirm the parent relationships and flood permissions; if the reply is truncated, inspect over USB or use <code>region get &lt;name&gt;</code>. A failed bulk operation may have made partial changes. Once correct, save:</p>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region save</code></pre></div>
 </div>
 
 ---
 
 #### Editing Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">COMMAND <strong>region remove</strong></span>
     <span class="fc-badge">SAVE <strong>region save</strong></span>
@@ -1225,35 +1251,38 @@
 
 <div class="content-section content-section--b" style="margin-top:0.5rem">
   <p><code>region remove &lt;name&gt;</code> &mdash; <code>name</code> is the exact region to delete. Fails if any other region still lists it as a parent-region.</p>
-  <div class="fc-step"><span class="fc-step-num">1</span><span>Remove the child-region, then the parent-region being replaced:</span></div>
+  <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Remove the child-region, then the parent-region being replaced:</div>
   <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region remove us-tn-bna</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region remove us-tn-mid</code></pre></div>
-  <div class="fc-step"><span class="fc-step-num">2</span><span>Add the renamed parent-region and its child-region back:</span></div>
+  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region remove us-tn-mid</code></pre></div></li>
+  <li><div class="meshcore-step-text">Add the renamed parent-region and its child-region back:</div>
   <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region put us-tn-middle us-tn</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div>
-  <div class="fc-step"><span class="fc-step-num">3</span><span>Save to flash and confirm the table:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region save</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0"><pre><code>region list allowed</code></pre></div>
+  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div></li>
+  <li><div class="meshcore-step-text">Review the table and save to flash when correct:</div>
+  <div class="copyable-code"><pre><code>region</code></pre></div>
+  <div class="copyable-code"><pre><code>region save</code></pre></div></li>
+</ol>
+  <p>For USB serial only, <code>region list allowed</code> also lists enabled regions.</p>
 </div>
 
 ---
 
 #### Tips
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
-    <span class="fc-badge">DISCOVER <strong>Tools → Discover Regions</strong></span>
+    <span class="fc-badge">DISCOVER <strong>region selector → Discover Regions</strong></span>
     <span class="fc-badge">TAG <strong>Show Channel Message Region Scopes</strong></span>
     <span class="fc-badge fc-badge--green">SCOPE <strong>Set Region Scope</strong></span>
   </div>
 </div>
 
 <div class="content-section content-section--b">
-  <p>These live in the MeshCore app while connected to your <strong>Companion</strong> node &mdash; Repeaters are configured with the <code>region</code> CLI commands above, not through the app. Once repeaters in your area have Regions configured:</p>
+  <p>Once connected to your <strong>Companion</strong>, the app can discover and configure regions. Repeater admins can edit regions in Remote Management or use the CLI/USB configurator. Once local repeaters are configured:</p>
   <ul style="margin:0;padding-left:1.1em;color:#c9d6e3">
-    <li style="margin-bottom:0.6rem"><strong>Find nearby Regions:</strong> <code>Tools → Discover Regions</code><br><span style="color:#76869a;font-size:0.9em">See Regions being advertised by repeaters in range and add them to your Companion.</span></li>
+    <li style="margin-bottom:0.6rem"><strong>Find nearby Regions:</strong> <code>Settings → Network Settings → Default Region Scope</code>, open the region selector and discover/add nearby regions. Back out without choosing a default if you only want to discover.<br><span style="color:#76869a;font-size:0.9em">See Regions being advertised by repeaters in range and add them to your Companion.</span></li>
     <li style="margin-bottom:0.6rem"><strong>Show Region tags on messages:</strong> <code>Settings → Message Settings → Show Channel Message Region Scopes</code><br><span style="color:#76869a;font-size:0.9em">This lets you see which Region each scoped message is using.</span></li>
-    <li><strong>Choose where your messages go:</strong> <code>Channel Message Settings → Set Region Scope</code><br><span style="color:#76869a;font-size:0.9em">Select the Region you want that channel's messages to flood through from your Companion.</span></li>
+    <li><strong>Choose where your messages go:</strong> <code>Channel conversation → Channel Settings → Set Region Scope</code><br><span style="color:#76869a;font-size:0.9em">Select the region for that channel’s outgoing flood messages. A per-channel scope overrides the default; default scope may also affect flooded DMs, adverts and remote logins/requests. During the transition, leave the default unset unless your routes are verified.</span></li>
   </ul>
   <div class="fc-callout" style="margin-top:0.75rem">
     <div class="fc-callout-ic">!</div>
@@ -1269,7 +1298,7 @@
 
 ##### Weather Bot
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">HOME <strong>Nashville</strong></span>
     <span class="fc-badge">US wx</span>
@@ -1285,7 +1314,7 @@
     <div class="fc-callout-ic">!</div>
     <div>
       <strong>BNA-WX-BOT only replies on <code>#bna-wx</code> scoped to <code>us-tn-bna</code></strong>
-      <p>Responses no longer flood out to other regions &mdash; if your repeater isn't in the <code>us-tn-bna</code> region, you won't see the bot's replies.</p>
+      <p>Bot replies are scoped to <code>us-tn-bna</code>; a relay that does not allow that scope will not forward them. Direct reception may still be possible.</p>
     </div>
   </div>
   <div class="fc-settings-list" style="margin-top:0.5rem">
@@ -1316,7 +1345,7 @@
 
 ##### Test Bot
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">CHECK <strong>test · ping</strong></span>
     <span class="fc-badge fc-badge--green">PATHS <strong>tracer · path</strong></span>
@@ -1325,7 +1354,7 @@
 </div>
 
 <div class="content-section content-section--b">
-  <p>Reachability and routing checks. Message a command on <strong>#bot</strong> or <strong>#bna-bot</strong> and BNABot answers with connection info, decoded paths, and network lookups.</p>
+  <p>These are local bot commands, not MeshCore firmware commands. Use <code>help</code> to confirm current availability and whether path/prefix lookups accept multibyte IDs. Reachability and routing checks: message a command on <strong>#bot</strong> or <strong>#bna-bot</strong> and BNABot answers with connection info, decoded paths, and network lookups.</p>
   <div class="fc-settings-list" style="margin-top:0.5rem">
     <div class="fc-setting"><span class="fc-setting-label fc-cat-label">Core checks</span><span class="fc-setting-value"></span></div>
     <div class="fc-setting"><span class="fc-setting-label"><code>test</code></span><span class="fc-setting-value" style="font-weight:400;color:#76869a">confirms bot got your message; reports direct/routed, SNR, path</span></div>
@@ -1350,49 +1379,35 @@
 ##### Flashing Over the Air (OTA)
 
 <div class="content-section content-section--b">
-  <p>OTA flashing lets you update a repeater wirelessly without a USB cable. The device creates a temporary Wi-Fi access point and serves a browser-based update page.</p>
-
-  <div class="fc-callout">
-    <div class="fc-callout-ic">!</div>
-    <div>
-      <strong>Supported node types</strong>
-      <p>OTA updates are only supported on <strong>Room Server/Repeater</strong> and <strong>Repeater</strong> nodes. Companion nodes must be flashed via USB.</p>
-    </div>
-  </div>
-
-  <div class="fc-callout" style="margin-top:0.5rem">
-    <div class="fc-callout-ic">!</div>
-    <div>
-      <strong>nRF52 devices: Bluetooth OTA only</strong>
-      <p>If your device uses an <strong>nRF52</strong> chip, Wi-Fi OTA is not supported. Use <a href="https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660">nRF Device Firmware Update</a> (iOS) or <a href="https://github.com/nordicsemi/Android-nRF-Connect">nRF Connect</a> (Android) with the firmware <code>.zip</code> file instead of the <code>.bin</code>.</p>
-    </div>
-  </div>
-
-  <div class="fc-callout" style="margin-top:0.5rem">
-    <div class="fc-callout-ic">!</div>
-    <div>
-      <strong>Always use the un-merged <code>.bin</code> for OTA</strong>
-      <p>The <strong>un-merged</strong> <code>.bin</code> updates only the firmware and preserves your settings. The <strong>merged</strong> <code>.bin</code> fully erases the device; only use it for a clean start.</p>
-    </div>
-  </div>
-
-  <div class="fc-step" style="margin-top:0.75rem"><span class="fc-step-num">1</span><span>From the companion app, log into the node and run:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0.5rem"><pre><code>start ota</code></pre></div>
-  <p style="font-size:0.85em;color:#76869a;margin:0 0 0.5rem">The device will create a Wi-Fi access point named <strong>MeshCore-OTA</strong>.</p>
-
-  <div class="fc-step"><span class="fc-step-num">2</span><span>Connect your computer to the <strong>MeshCore-OTA</strong> network, then open a browser and navigate to:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0.5rem"><pre><code>http://192.168.4.1/update</code></pre></div>
-  <p style="font-size:0.85em;color:#76869a;margin:0 0 0.5rem">Upload the un-merged <code>.bin</code> and wait for the upload to fully complete before navigating away.</p>
-
-  <div class="fc-step"><span class="fc-step-num">3</span><span>Reconnect to the node in the companion app and confirm the firmware version:</span></div>
-  <div class="copyable-code" style="margin:0.2rem 0 0"><pre><code>version</code></pre></div>
+<p>Back up your configuration and private identity before firmware changes, and test upgrades on reachable nodes before unattended sites. Select the exact hardware, role and stable firmware in the <a href="https://flasher.meshcore.io">web flasher</a>. Do not erase merely to update.</p>
+<h4>ESP32 repeater / room server — Wi-Fi</h4>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Download the non-merged <code>.bin</code> for your board and role. Log into the target through Remote Management and run:</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">start ota</code></pre></div></li>
+<li><div class="meshcore-step-text">Connect your laptop or phone to the MeshCore OTA access point. Open the URL shown in the CLI response (typically this one) and confirm the node name before uploading.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">http://192.168.4.1/update</code></pre></div></li>
+<li><div class="meshcore-step-text">Upload the non-merged binary and wait for completion and reboot. A merged binary is for a fresh install, not OTA.</div></li>
+</ol>
+<p><a href="https://blog.meshcore.io/2026/04/01/esp-ota-update">Official ESP32 OTA guide</a></p>
+<h4>nRF52 — Bluetooth DFU</h4>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Download the firmware <code>.zip</code> for the exact board and role (do not unzip). Use the Nordic nRF Device Firmware Update app on <a href="https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660">iOS</a> or Android. OTA is supported for repeaters/room servers and supported companion boards running firmware 1.15+.</div></li>
+<li><div class="meshcore-step-text">For a repeater, log in and run <code>start ota</code>. For a supported companion, use its firmware update/DFU procedure. Select the correct device in the DFU app while within Bluetooth range. Follow the recommended DFU settings in the official guide, then upload the ZIP.</div></li>
+<li><div class="meshcore-step-text">Wait for the update and reboot. For supported boards, the <a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader">OTAFIX bootloader</a> is recommended for recovery; install and verify it while physical access is available.</div></li>
+</ol>
+<p><a href="https://blog.meshcore.io/2026/04/02/nrf-ota-update">Official nRF OTA guide</a> · <a href="https://docs.meshcore.io/faq/">OTA FAQ</a></p>
+<h4>After updating</h4>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">ver</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">clock</code></pre></div>
+<p>Verify firmware, identity, configuration, reception and clock. For a remote repeater with incorrect time, use <code>clock sync</code>. Do not repeatedly attempt an update on an inaccessible repeater without a recovery plan.</p>
+<p><strong>Advanced:</strong> <a href="https://blog.meshcore.io/2026/12/09/gdfu-intro">GDFU</a> can extend OTA range on supported nRF52840/SX1262 hardware using a special bootloader and local proxy over a direct GFSK link. It is not a standard multi-hop MeshCore update.</p>
 </div>
 
 ---
 
 #### Troubleshooting
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">START <strong>radio match</strong></span>
     <span class="fc-badge">THEN <strong>discovery</strong></span>
@@ -1405,9 +1420,9 @@
   <p>Work down the list. Stop at the first thing that's wrong.</p>
   <div class="fc-settings-list" style="margin-top:0.5rem">
     <div class="fc-setting"><span class="fc-setting-label"><strong>1</strong> Same channel?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">freq · BW · SF · preset identical to the mesh</span></div>
-    <div class="fc-setting"><span class="fc-setting-label"><strong>2</strong> Traded adverts?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">you only see nodes you've swapped keys with; send a zero-hop advert</span></div>
-    <div class="fc-setting"><span class="fc-setting-label"><strong>3</strong> Signal above the floor?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">RSSI / SNR healthy; if weak: height, antenna, clear the path</span></div>
-    <div class="fc-setting"><span class="fc-setting-label"><strong>4</strong> Radio gone deaf?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">noise floor pinned at −120 dBm; AGC reset or reboot</span></div>
+    <div class="fc-setting"><span class="fc-setting-label"><strong>2</strong> Traded adverts?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">send an advert, open Discover, add contacts or share their QR codes</span></div>
+    <div class="fc-setting"><span class="fc-setting-label"><strong>3</strong> Signal above the floor?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">compare actual packet delivery, RSSI/SNR, antenna and clear path</span></div>
+    <div class="fc-setting"><span class="fc-setting-label"><strong>4</strong> Radio gone deaf?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">if reception has failed and noise floor is pinned, try AGC reset or reboot</span></div>
     <div class="fc-setting fc-setting--last"><span class="fc-setting-label"><strong>5</strong> One-way link?</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">they hear you but you don't; check your RX: antenna, coax, local interference</span></div>
   </div>
   <div class="fc-settings-list" style="margin-top:0.75rem">
@@ -1416,13 +1431,13 @@
     <div class="fc-setting"><span class="fc-setting-label">Contacts list is empty</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">send an advert; the mesh is quiet by design</span></div>
     <div class="fc-setting"><span class="fc-setting-label">Heard, but barely</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">raise the antenna before anything else; height beats power</span></div>
     <div class="fc-setting"><span class="fc-setting-label">Was fine, now deaf</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">reboot or AGC reset; suspect a pinned noise floor</span></div>
-    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">They hear me, I don't</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">the problem is on your receive side</span></div>
+    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">They hear me, I don't</span><span class="fc-setting-value" style="font-weight:400;color:#76869a">check both ends: RX, TX, interference and path/scope</span></div>
   </div>
   <div class="fc-callout">
     <div class="fc-callout-ic">!</div>
     <div>
-      <strong>Re-send an advert after any move</strong>
-      <p>After changing location, antenna, or any radio setting, fire a zero-hop advert so neighbours re-learn your path. A stale route is one of the most common reasons a node is heard but messages don't get through.</p>
+      <strong>Reset stale paths and verify scope</strong>
+      <p>After moving, send an advert to refresh nearby discovery. If a DM’s cached route fails, reset that contact’s path and retry by flood. Check region scope, path hash compatibility, both contacts, radio settings, time and permissions. An advert alone does not repair all cached routes.</p>
     </div>
   </div>
 </div>
@@ -1432,7 +1447,7 @@
 #### Field Cards
 
 <div class="content-section content-section--b">
-  <p>The NashMesh Field Cards are a 25-card reference deck covering every setting on this page: what it does, why NashMesh uses the value it does, and the exact commands to set it. Thanks to KA4RLW for putting them together.</p>
+  <p>The NashMesh Field Cards are a 25-card reference deck. This PDF predates the December 2026 setup refresh; follow the current webpage for menu paths and commands until the deck is updated. Thanks to KA4RLW for putting them together.</p>
   <a href="https://nashme.sh/static/docs/nashmesh_field_cards.pdf" class="fc-download-btn" download>Download Field Cards PDF</a>
 </div>
 

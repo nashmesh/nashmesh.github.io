@@ -4958,3 +4958,114 @@ body[data-theme="retro"] .getting-started-link span {
   height: 100%;
   border: 0;
 }
+
+
+/* MeshCore setup: keep step numbers at the beginning of each instruction
+   and group the corresponding settings and commands under that step. */
+ol.meshcore-steps {
+  list-style: decimal outside !important;
+  padding-inline-start: 2rem !important;
+  margin: 0.8rem 0 1rem !important;
+}
+ol.meshcore-steps > li {
+  display: list-item !important;
+  list-style: decimal outside !important;
+  padding: 0.65rem 0 0.8rem 0.3rem;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(128, 145, 164, 0.24);
+  line-height: 1.65;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+ol.meshcore-steps > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.3rem;
+}
+ol.meshcore-steps > li::marker {
+  color: #8dcaff;
+  font-weight: 700;
+}
+body[data-theme="light"] ol.meshcore-steps > li::marker {
+  color: #175c90;
+}
+ol.meshcore-steps .meshcore-step-text {
+  display: block !important;
+  line-height: inherit;
+}
+ol.meshcore-steps > li > .copyable-code,
+ol.meshcore-steps > li > .fc-settings-list {
+  margin: 0.55rem 0 !important;
+}
+ol.meshcore-steps .copyable-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 5.6rem !important;
+}
+ol.meshcore-steps .copyable-code pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+pre.meshcore-region-tree {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  background: #0f1f2e !important;
+  border: 1px solid #2a4a6a;
+  border-radius: 0.375rem;
+  color: #d8e8f5 !important;
+}
+pre.meshcore-region-tree code {
+  color: inherit !important;
+  background: transparent !important;
+  white-space: inherit;
+}
+body[data-theme="light"] pre.meshcore-region-tree {
+  background: #eef5fb !important;
+  border-color: #b7cfe2;
+  color: #193c56 !important;
+}
+
+
+/* MeshCore quick-reference metadata is informational, not interactive.
+   Keep the visual treatment of buttons for real controls such as Copy. */
+.fc-card-header.meshcore-card-meta {
+  padding: 0.25rem 0 0.5rem;
+  margin: 0.3rem 0 0.45rem;
+}
+.meshcore-card-meta .fc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.4rem;
+}
+.meshcore-card-meta .fc-badge,
+.meshcore-card-meta .fc-badge--green {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  color: #a4b3c3 !important;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+.meshcore-card-meta .fc-badge strong {
+  color: #e2edf7 !important;
+  font-weight: 700;
+}
+body[data-theme="light"] .meshcore-card-meta .fc-badge {
+  color: #46596b !important;
+}
+body[data-theme="light"] .meshcore-card-meta .fc-badge strong {
+  color: #122d42 !important;
+}
+@media (max-width: 600px) {
+  .meshcore-card-meta .fc-badges {
+    gap: 0.3rem 0.9rem;
+  }
+}

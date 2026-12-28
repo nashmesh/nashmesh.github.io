@@ -395,7 +395,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Copy buttons for explicitly marked code blocks
     document.querySelectorAll(".copyable-code pre").forEach(function (pre) {
+        if (pre.querySelector(".code-copy-btn")) return;
         var btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "code-copy-btn";
         btn.textContent = "Copy";
         pre.style.position = "relative";
